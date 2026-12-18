@@ -16,7 +16,53 @@
 - Stale branch `refactor/apex-dashboard` (local + origin) is superseded by master;
   deletable, but ask the user first.
 
-## Panel speed and looks pass (2026-11-03)  ⬅ LATEST WORKSTREAM
+## Public site technical pass (2026-12-18)  ⬅ LATEST WORKSTREAM
+
+The owner asked to "improve this website from a technical perspective". The
+production VPS (Deployish, 146.19.130.11) was unreachable at the time, so
+everything was measured on a local production build of `web/`
+(`PORT=3100 node web/.output/server/index.mjs`) with the new on-demand
+`scripts/site-audit.mjs` (every sitemap address at 1440 and 390 in Edge).
+Before: titles, descriptions, canonicals, structured data, one H1, links,
+images and console were already clean.
+
+- **Dependencies:** `pnpm update` within ranges (Nuxt 4.6.1 → 4.7.1,
+  nuxt-security 2.7, @nuxtjs/seo 6.2.1, Vue 3.5.47, sharp 0.35.6).
+  `pnpm audit --prod`: 97 (2 critical, 42 high) → 25, none in what the
+  server runs: tar and minimatch are build-time only (via @vercel/nft and
+  archiver), and zod stays on the pinned 3.25.76 (several SEO modules now
+  peer on zod 4; the build and every check pass with 3). Nuxt 4.6.1 had a
+  dot-segment bypass of server middleware and an encoded-slash bypass of
+  route rules (the contact form's limits). Side effect: the Windows
+  production build went from 15m42s to 47s.
+- **Layout shift:** the web-font swap rewrapped text (CLS 0.155 /services
+  desktop, 0.159 PPC and 0.148 SEO on a phone). Metric-matched fallback faces
+  (`Inter Fallback` per weight on Arial / Arial Bold, `Yellix Fallback` on
+  Arial Bold, widths measured in the browser) in `main.css`: every page now
+  under 0.002.
+- **Robots:** summary case studies sent `X-Robots-Tag: noindex, nofollow`
+  beside a `noindex, follow` meta; the header now repeats the meta.
+- **New:** `/llms.txt` (`web/server/routes/llms.txt.ts`, from the code
+  catalogue) and `/.well-known/security.txt` (RFC 9116, `serverHandlers`;
+  contact = the published company email), cache headers on favicon,
+  apple-touch-icon and og-default.
+- Verified: site typecheck clean, lint clean, site unit 33/33, panel unit
+  45/45, site-public API 7/7 against the build, audit after: 0 broken links,
+  0 console errors.
+- **Not deployed** (no server). Deploy is `ship-web.sh`, which installs
+  from registry.npmjs.org; `web/.npmrc`'s mirror had not synced
+  `@nuxtjs/robots@7.3.1` yet, so a local `pnpm install` needs
+  `--registry=https://registry.npmjs.org`.
+- Left as content decisions: titles over 60 characters (/insights 81,
+  Hartley & Sons 76) and descriptions over 160 (software 180, PPC 173,
+  contact 167); 22–23px standalone text links on phones (WCAG 2.5.8 wants 24).
+- Gotcha: the first page a freshly launched browser opens paints late
+  (1.7 s locally); the audit lists the homepage first, so read its LCP from
+  a second load.
+- Gotcha: the production rate limiter (150 per 5 minutes per address) turns
+  a second suite into 429s after an audit; restart the server between them.
+
+## Panel speed and looks pass (2026-11-03)
 
 The owner asked to "fix performance and visual issues in the admin panel
 and the customer panel". Measured on a **local production build** (a dev

@@ -190,7 +190,18 @@ export default defineNuxtConfig({
     '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/brand/**': { headers: { 'cache-control': 'public, max-age=604800' } },
     '/icons/**': { headers: { 'cache-control': 'public, max-age=604800' } },
+    // Requested on every visit (tab icon, home-screen icon, link previews)
+    // and served with no cache header until now.
+    '/favicon.svg': { headers: { 'cache-control': 'public, max-age=604800' } },
+    '/favicon.ico': { headers: { 'cache-control': 'public, max-age=604800' } },
+    '/apple-touch-icon.png': { headers: { 'cache-control': 'public, max-age=604800' } },
+    '/og-default.png': { headers: { 'cache-control': 'public, max-age=86400' } },
   },
+
+  // RFC 9116 contact file; Nitro does not scan a `.well-known` folder.
+  serverHandlers: [
+    { route: '/.well-known/security.txt', method: 'get', handler: '~~/server/handlers/security-txt.ts' },
+  ],
 
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
@@ -232,9 +243,10 @@ export default defineNuxtConfig({
   // TODO(seo): turn the link checker on once the remaining pages exist; it
   // would otherwise report every not-yet-built internal link as broken.
   linkChecker: { enabled: false },
-  // TODO(seo): enable llms.txt / markdown-for-agents. nuxt-ai-ready needs the
+  // nuxt-ai-ready (llms.txt, markdown for agents) stays off: it needs the
   // native `@mdream/rust-win32-x64-msvc@2.0.3` binding, which the npm mirror in
-  // `.npmrc` has not synced yet, so a Windows build fails with it switched on.
+  // `.npmrc` has not synced, so a Windows build fails with it on. /llms.txt is
+  // written by server/routes/llms.txt.ts instead.
   aiReady: { enabled: false },
   // TODO(seo): per-page OG images (nuxt-og-image) for articles and case
   // studies; until then pages without artwork reference one static image.

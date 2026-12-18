@@ -44,6 +44,100 @@
   font-display: swap;
 }
 
+/*
+ * Metric-matched fallbacks. Until a web font arrives the text is set in a
+ * local Arial scaled to the web font's width and vertical metrics, so the
+ * swap changes the letterforms and not the line breaks. Without them the
+ * swap rewrapped headings and cards and moved everything below them
+ * (layout shift 0.15 on /services and the SEO and PPC pages on a phone).
+ * Each weight gets its own face, because bold text widens differently: a
+ * regular-only fallback let the /services goal chips fit one line and then
+ * wrap to two when Inter arrived. Measured in the browser: Inter Variable is
+ * 1.0666 / 1.0782 times as wide as Arial at 400 / 500, and 1.0201 / 1.0309 /
+ * 1.0442 times Arial Bold at 600 / 700 / 800 (ascender 1984, descender 494
+ * of 2048); Yellix against Arial Bold is 0.9378 / 0.9420 / 0.9445 at 600 /
+ * 700 / 800, with its hhea metrics. Liberation Sans has Arial's metrics.
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 100 450;
+  size-adjust: 106.66%;
+  ascent-override: 90.83%;
+  descent-override: 22.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 451 550;
+  size-adjust: 107.82%;
+  ascent-override: 89.85%;
+  descent-override: 22.37%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 551 650;
+  size-adjust: 102.01%;
+  ascent-override: 94.97%;
+  descent-override: 23.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 651 750;
+  size-adjust: 103.09%;
+  ascent-override: 93.97%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 751 900;
+  size-adjust: 104.42%;
+  ascent-override: 92.78%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Yellix Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600;
+  size-adjust: 93.78%;
+  ascent-override: 88.31%;
+  descent-override: 18.33%;
+  line-gap-override: 21.35%;
+}
+
+@font-face {
+  font-family: 'Yellix Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700;
+  size-adjust: 94.2%;
+  ascent-override: 88.95%;
+  descent-override: 17.31%;
+  line-gap-override: 21.15%;
+}
+
+@font-face {
+  font-family: 'Yellix Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 800;
+  size-adjust: 94.45%;
+  ascent-override: 89.39%;
+  descent-override: 16.5%;
+  line-gap-override: 21.2%;
+}
+
 @theme {
   /* Replace Tailwind's default palette so only Apex colours exist. */
   --color-*: initial;
@@ -116,8 +210,8 @@
   --color-skeleton-dark: #b9c0c7;
 
   /* Type */
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Yellix', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Yellix', 'Yellix Fallback', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Fluid type scale — upper bounds match the 1440px design. */
   --text-display: clamp(2.5rem, 1.45rem + 4.6vw, 4.625rem);

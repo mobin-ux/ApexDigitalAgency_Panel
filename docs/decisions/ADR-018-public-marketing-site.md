@@ -82,8 +82,14 @@ with the visitor's text instead of claiming the message arrived.
   `@mdream/rust-win32-x64-msvc@2.0.3` native binding, which the npm mirror in
   `.npmrc` has not synced; a Windows build fails with it on. Revisit when the
   mirror catches up or builds move to Linux CI.
-- **Production builds are slow on Windows.** Nitro's `node-externals` resolver
-  does millions of `stat` calls on a pnpm tree; build on Linux/CI where
-  possible.
+- ~~**Production builds are slow on Windows.**~~ Nitro's `node-externals`
+  resolver did millions of `stat` calls on a pnpm tree (15–18 minutes). Fixed
+  upstream: since Nuxt 4.7 / nitropack 2.14 (2026-12-18) the same build takes
+  under a minute here.
+- **llms.txt and security.txt are hand-written routes** (2026-12-18):
+  `server/routes/llms.txt.ts` lists the sitemap's pages from the code
+  catalogue, and `/.well-known/security.txt` (RFC 9116) gives the published
+  company email; it is registered in `serverHandlers` because Nitro does not
+  scan a `.well-known` folder.
 - Real photography, client logos, case-study content, the legal pages and the
   Companies House details are `TODO(content)` / `TODO(legal)`.

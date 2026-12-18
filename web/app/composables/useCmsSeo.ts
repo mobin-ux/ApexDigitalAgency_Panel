@@ -61,10 +61,13 @@ export function useCmsSeo(seo: Partial<SeoValue> | null | undefined, templateDef
   if (resolved.value.canonical) {
     useHead({ link: [{ rel: 'canonical', href: resolved.value.canonical.startsWith('/') ? `${siteUrl}${resolved.value.canonical}` : resolved.value.canonical }] })
   }
+  // The header says exactly what the meta tag says. It used to send a fixed
+  // `noindex, nofollow`, so a summary page meant as `noindex, follow` told
+  // crawlers not to follow its links either (they apply the stricter of the two).
   if (resolved.value.noindex && import.meta.server) {
     const event = useRequestEvent()
     if (event) {
-      setResponseHeader(event, 'X-Robots-Tag', 'noindex, nofollow')
+      setResponseHeader(event, 'X-Robots-Tag', resolved.value.robots.replace(',', ', '))
     }
   }
   return resolved
