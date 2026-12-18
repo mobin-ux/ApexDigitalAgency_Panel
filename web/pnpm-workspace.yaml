@@ -8,3 +8,11 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+
+# The production server's virtual CPU has no SSE4 ("Common KVM processor"), and
+# the native oxc-parser from 0.161 on crashes there with "Illegal instruction",
+# so `nuxt prepare` cannot run and the site cannot be built on the server.
+# 0.153.0 is the last version proven to build there (2026-11-03). Build-time
+# only. Remove when the server has a modern CPU type.
+overrides:
+  oxc-parser: 0.153.0
