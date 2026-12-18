@@ -58,7 +58,24 @@ images and console were already clean.
 - **The VPS is back** (2026-12-18, rebooted about 11:20 server time; cause of
   the outage unknown): site, panel and `/api/health` 200, services active,
   database integrity ok, 5 users, 5 projects, 14 transactions.
-- **Not deployed** (needs the owner's go-ahead). Deploy is `ship-web.sh`, which installs
+- **Deployed 2026-12-19** (`a37740d`, 23:14 UTC on the 18th) on the owner's
+  go-ahead ("Deploy it"), site only: `ship-web.sh`, health 200, previous
+  build kept. The first try failed in the server build with the live site
+  untouched: the VPS's virtual CPU is "Common KVM processor" (no SSE4, no
+  x86-64-v2) and the native oxc-parser from 0.161 on dies there with
+  "Illegal instruction". `web/pnpm-workspace.yaml` now overrides it to
+  0.153.0. Live audit after: 16 pages 200, the unknown one 404, no sideways
+  scroll, console clean, worst layout shift 0.031 over the real network
+  (0.001 locally), llms.txt, security.txt, robots headers and www redirect
+  as built, panel health 200.
+- **Open: sharp cannot run on the VPS** ("Prebuilt binaries for Linux x64
+  require v2 microarchitecture"), in this build and the one before. No page
+  shows a resized image yet, but the first photo from the Media library that
+  goes through `/_ipx` will fail. Fix: ask Deployish to set the VM's CPU type
+  to "host" (or x86-64-v2 or newer); then the oxc-parser pin can go too.
+- **Gotcha:** before updating a dependency with a native binary, build it in
+  a scratch folder on the VPS (load each `.node` file), not only on Windows.
+- `ship-web.sh` installs
   from registry.npmjs.org; `web/.npmrc`'s mirror had not synced
   `@nuxtjs/robots@7.3.1` yet, so a local `pnpm install` needs
   `--registry=https://registry.npmjs.org`.
