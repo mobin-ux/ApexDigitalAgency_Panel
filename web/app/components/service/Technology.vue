@@ -109,7 +109,7 @@ defineProps<{ page: ServicePageContent }>()
           </ul>
           <NuxtLink
             :to="`${routes.contact}?service=${page.slug}`"
-            class="w-fit text-[0.90625rem] font-semibold text-violet-200 hover:underline"
+            class="hit-area w-fit text-[0.90625rem] font-semibold text-violet-200 hover:underline"
           >
             {{ page.technology.extras.cta }} <span aria-hidden="true">→</span>
           </NuxtLink>

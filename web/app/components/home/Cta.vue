@@ -41,7 +41,7 @@ const home = useCmsContent('home')
           </UiButton>
           <a
             :href="`mailto:${company.email}`"
-            class="text-[0.96875rem] font-semibold text-white hover:underline"
+            class="hit-area text-[0.96875rem] font-semibold text-white hover:underline"
           >{{ company.email }}</a>
         </div>
       </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import { setResponseHeader } from 'h3'
 import { routes } from '~/data/routes'
 
 /**
@@ -17,6 +18,15 @@ const maintenance = computed(() => props.error.statusCode === 503)
 const company = useCompany()
 
 useSeoMeta({ title: notFound.value ? 'Page not found' : maintenance.value ? 'Back shortly' : 'Something went wrong', robots: 'noindex, nofollow' })
+
+// The robots module answers every address with `index, follow`; an error page
+// has to say the same in its header as in its meta tag.
+if (import.meta.server) {
+  const event = useRequestEvent()
+  if (event) {
+    setResponseHeader(event, 'X-Robots-Tag', 'noindex, nofollow')
+  }
+}
 
 function home() {
   clearError({ redirect: routes.home })

@@ -28,7 +28,7 @@ const page = useCmsContent('services')
           </UiButton>
           <NuxtLink
             :to="`${routes.home}${homeAnchors.monthly}`"
-            class="text-[0.90625rem] font-semibold text-violet-600 hover:underline"
+            class="hit-area text-[0.90625rem] font-semibold text-violet-600 hover:underline"
           >
             How monthly plans work <span aria-hidden="true">→</span>
           </NuxtLink>

@@ -74,7 +74,7 @@ const requestHref = computed(() => `mailto:${company.value.email}?${new URLSearc
           </p>
           <a
             :href="requestHref"
-            class="group text-sm font-semibold whitespace-nowrap text-violet-600 hover:underline sm:ml-auto"
+            class="hit-area group text-sm font-semibold whitespace-nowrap text-violet-600 hover:underline sm:ml-auto"
           >
             {{ paperwork.request.link }} <span
               class="inline-block transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"

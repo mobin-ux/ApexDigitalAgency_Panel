@@ -26,7 +26,7 @@ const home = useCmsContent('home')
         </div>
         <NuxtLink
           :to="routes.insights"
-          class="text-[0.9375rem] font-semibold text-violet-600 hover:underline md:pb-2.5"
+          class="max-md:hit-area text-[0.9375rem] font-semibold text-violet-600 hover:underline md:pb-2.5"
         >
           {{ home.insights.all }} →
         </NuxtLink>

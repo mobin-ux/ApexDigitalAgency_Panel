@@ -66,7 +66,7 @@ const isTicked = (i: number) => props.page.process.tickLastStep === true && i ==
         </p>
         <a
           href="#plans"
-          class="text-[0.90625rem] font-semibold text-violet-200 hover:underline sm:ml-auto"
+          class="hit-area text-[0.90625rem] font-semibold text-violet-200 hover:underline sm:ml-auto"
         >{{ page.plans.kind === 'scoping' ? 'How pricing works' : 'See the plans' }} <span aria-hidden="true">→</span></a>
       </div>
     </div>

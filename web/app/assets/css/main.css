@@ -564,3 +564,11 @@
     }
   }
 }
+
+/* A standalone text link is 20–23px tall, under the 24px WCAG 2.5.8 asks of a
+   touch target. This grows the area that can be tapped and takes the same
+   amount back from the margin, so nothing around it moves. */
+@utility hit-area {
+  padding-block: 0.1875rem;
+  margin-block: -0.1875rem;
+}

@@ -93,7 +93,7 @@ const contactStudio = computed(() => ({
           </UiButton>
           <NuxtLink
             :to="contactStudio.team.to"
-            class="text-[0.90625rem] font-semibold whitespace-nowrap text-violet-600 hover:underline"
+            class="hit-area text-[0.90625rem] font-semibold whitespace-nowrap text-violet-600 hover:underline"
           >
             {{ contactStudio.team.label }} <span aria-hidden="true">→</span>
           </NuxtLink>

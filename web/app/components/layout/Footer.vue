@@ -68,7 +68,7 @@ const linkClass = 'text-[0.9063rem] text-body transition-colors hover:text-viole
           >{{ company.phone }}</a>
           <a
             :href="`mailto:${company.email}`"
-            class="text-[0.9375rem] font-semibold text-body transition-colors hover:text-violet-600"
+            class="hit-area text-[0.9375rem] font-semibold text-body transition-colors hover:text-violet-600"
           >{{ company.email }}</a>
           <UiButton
             :to="routes.contact"

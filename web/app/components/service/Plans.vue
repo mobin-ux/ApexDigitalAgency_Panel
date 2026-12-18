@@ -158,7 +158,7 @@ const pageExists = usePageExists()
           <NuxtLink
             v-if="pageExists(termsLink)"
             :to="termsLink"
-            class="text-sm font-semibold text-violet-600 hover:underline"
+            class="hit-area text-sm font-semibold text-violet-600 hover:underline"
           >
             Read the full terms <span aria-hidden="true">→</span>
           </NuxtLink>

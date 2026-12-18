@@ -49,13 +49,22 @@ images and console were already clean.
 - Verified: site typecheck clean, lint clean, site unit 33/33, panel unit
   45/45, site-public API 7/7 against the build, audit after: 0 broken links,
   0 console errors.
-- **Not deployed** (no server). Deploy is `ship-web.sh`, which installs
+- **Second part (same day):** error pages now send `X-Robots-Tag: noindex,
+  nofollow` (the robots module sent `index, follow` on a 404); standalone text
+  links are at least 24px tall on phones through `@utility hit-area` (padding
+  with an equal negative margin, so nothing moves); the audit script's sample
+  summary study was a slug that does not exist. Audit after: no small targets
+  but the skip link and the visually hidden radios, worst layout shift 0.001.
+- **The VPS is back** (2026-12-18, rebooted about 11:20 server time; cause of
+  the outage unknown): site, panel and `/api/health` 200, services active,
+  database integrity ok, 5 users, 5 projects, 14 transactions.
+- **Not deployed** (needs the owner's go-ahead). Deploy is `ship-web.sh`, which installs
   from registry.npmjs.org; `web/.npmrc`'s mirror had not synced
   `@nuxtjs/robots@7.3.1` yet, so a local `pnpm install` needs
   `--registry=https://registry.npmjs.org`.
 - Left as content decisions: titles over 60 characters (/insights 81,
   Hartley & Sons 76) and descriptions over 160 (software 180, PPC 173,
-  contact 167); 22–23px standalone text links on phones (WCAG 2.5.8 wants 24).
+  contact 167).
 - Gotcha: the first page a freshly launched browser opens paints late
   (1.7 s locally); the audit lists the homepage first, so read its LCP from
   a second load.

@@ -81,7 +81,7 @@ const checks = primary.slug === 'website-design'
         </UiButton>
         <NuxtLink
           :to="routes.contact"
-          class="text-center text-sm font-semibold text-violet-200 hover:text-white"
+          class="hit-area text-center text-sm font-semibold text-violet-200 hover:text-white"
         >
           {{ caseStudyCta.call }}
         </NuxtLink>

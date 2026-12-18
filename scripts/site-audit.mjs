@@ -28,7 +28,7 @@ const OUT = process.argv[3] ?? '.demo/.data/site-audit.json'
 
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text()
 const fromSitemap = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-const urls = [...new Set([...fromSitemap, '/our-work/ashby-dental', '/this-does-not-exist'])]
+const urls = [...new Set([...fromSitemap, '/our-work/northgate-accountants', '/this-does-not-exist'])]
 
 const report = { base: BASE, sitemapCount: fromSitemap.length, pages: [], links: {}, extra: {} }
 

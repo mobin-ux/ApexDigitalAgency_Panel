@@ -37,7 +37,7 @@ const studyHasPage = Boolean(caseStudyBySlug(props.page.proof.caseStudySlug))
         <NuxtLink
           v-if="studyHasPage"
           :to="routes.caseStudy(page.proof.caseStudySlug)"
-          class="w-fit text-[0.90625rem] font-semibold text-violet-600 hover:underline"
+          class="hit-area w-fit text-[0.90625rem] font-semibold text-violet-600 hover:underline"
         >
           Read the full case study <span aria-hidden="true">→</span>
         </NuxtLink>

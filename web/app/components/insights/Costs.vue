@@ -38,7 +38,7 @@ const rows = computed(() => copy.value.items.map((item) => {
         </p>
         <NuxtLink
           :to="routes.services"
-          class="w-fit text-[0.9375rem] font-semibold whitespace-nowrap text-violet-600 hover:underline"
+          class="hit-area w-fit text-[0.9375rem] font-semibold whitespace-nowrap text-violet-600 hover:underline"
         >
           {{ copy.compare }} <span aria-hidden="true">→</span>
         </NuxtLink>

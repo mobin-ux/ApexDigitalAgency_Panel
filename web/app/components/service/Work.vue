@@ -30,7 +30,7 @@ const hasPage = (slug: string) => Boolean(caseStudyBySlug(slug))
         </div>
         <NuxtLink
           :to="routes.ourWork"
-          class="text-[0.9375rem] font-semibold text-violet-600 hover:underline md:pb-2.5"
+          class="max-md:hit-area text-[0.9375rem] font-semibold text-violet-600 hover:underline md:pb-2.5"
         >
           See all case studies <span aria-hidden="true">→</span>
         </NuxtLink>
@@ -97,7 +97,7 @@ const hasPage = (slug: string) => Boolean(caseStudyBySlug(slug))
         <div class="relative flex flex-wrap items-center gap-x-5.5 gap-y-4 lg:ml-auto">
           <a
             :href="`mailto:${company.email}`"
-            class="text-[0.90625rem] font-semibold break-all text-white hover:underline"
+            class="hit-area text-[0.90625rem] font-semibold break-all text-white hover:underline"
           >{{ company.email }}</a>
           <UiButton :to="contact()">
             {{ page.work.callout.cta }}
